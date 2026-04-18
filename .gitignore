@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.env
+out/
+data/out/
+wandb/
+*.safetensors
+*.bin
+checkpoints/
+.streamlit/
+.DS_Store

@@ -1,0 +1,45 @@
+model_name: nvidia/NVIDIA-Nemotron-3-Super-120B-A12B
+train_file: data/out/ko_cot.curated.jsonl
+eval_file: null
+output_dir: out/sft_qlora
+
+# LoRA
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+  - w1
+  - w2
+  - w3
+
+# Training
+seq_len: 4096
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16
+learning_rate: 2.0e-4
+num_train_epochs: 2.0
+warmup_ratio: 0.03
+lr_scheduler_type: cosine
+weight_decay: 0.0
+optim: paged_adamw_8bit
+gradient_checkpointing: true
+bf16: true
+
+logging_steps: 10
+save_steps: 500
+save_total_limit: 3
+report_to: wandb
+run_name: nemotron3-120b-ko-sft
+seed: 42
+
+# 4-bit
+bnb_4bit_quant_type: nf4
+bnb_4bit_compute_dtype: bfloat16
+use_double_quant: true
